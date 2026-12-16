@@ -26,7 +26,10 @@ aside>img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:gray
 dialog{background:none;border:0;padding:0;width:min(92vw,82svh,790px);overflow:visible}
 dialog::backdrop{background:rgba(248,248,246,.94);backdrop-filter:blur(12px)}
 dialog button{display:block;width:100%;padding:0;border:none;background:none;cursor:zoom-out;border-radius:50%}
-dialog button:focus-visible{outline:2px solid;outline-offset:6px}
+button,a{-webkit-tap-highlight-color:transparent}
+dialog button{appearance:none;outline:none;color:var(--ink)}
+dialog button:focus-visible{outline:1px dashed currentColor;outline-offset:6px}
+dialog button:focus:not(:focus-visible){outline:none}
 dialog img{display:block;width:100%;aspect-ratio:1;filter:drop-shadow(0 0 5px #0003)}
 dl,dd{margin:0}
 dl{display:grid;grid-template-rows:1.2fr repeat(4,1fr);min-width:0}
@@ -171,7 +174,7 @@ scheme.addEventListener('change',setMode);
 <footer aria-hidden="true">P&lt;SADES&lt;&lt;AMARA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;94573322425713050&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</footer>
 </main>
 <dialog aria-label="Amara Sades identity disc">
-<form method="dialog"><button aria-label="Close identity disc"><img src="disc.svg?v=8" alt="Amara Sades, IR / 2BD7746E, engraved silver disc with regional bounds 42.25–42.50° N and 25.50–25.75° E"></button></form>
+<form method="dialog"><button aria-label="Close identity disc"><img src="disc.svg?v=10" alt="Amara Sades, IR / 2BD7746E, engraved silver disc with regional bounds 42.25–42.50° N and 25.50–25.75° E"></button></form>
 </dialog>
 <script>
 setMode();
