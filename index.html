@@ -95,7 +95,44 @@ footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.
  a:after{top:1.4cqw;font-size:3cqw}
  footer{margin:0;padding:1.45cqw 2cqw;font-size:2.99cqw;letter-spacing:.09cqw}
 }
+.theme{display:grid;place-items:center;position:relative;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.theme::before{content:"";position:absolute;inset:50% auto auto 50%;width:40px;height:40px;transform:translate(-50%,-50%)}
+.theme svg{width:clamp(17px,4cqw,32px);height:auto}
+.theme:focus-visible{outline:2px dashed;outline-offset:3px}
+:root[data-night]{--paper:#121212;--ink:#f5f5f2;color-scheme:dark}
+[data-night] body{background:#050505}
+[data-night] aside>img{filter:grayscale(1) invert(1)}
+[data-night] .seal img{filter:invert(1)}
+[data-night] dialog::backdrop{background:#080808ed}
+[data-night] .theme svg{transform:rotate(180deg)}
+main{background:var(--paper)}
+/* The SVG outline follows the same continuous curve as the clipping path. */
+.curved{position:relative;border-color:transparent;border-radius:0;overflow:visible;box-shadow:none}
+.outline{position:absolute;pointer-events:none;z-index:2;fill:none;stroke:currentColor}
+@media(min-width:641px) and (min-height:541px){
+ body{background:#e8e8e5}
+ main{border:var(--line);margin:0 auto;width:min(94vw,111svh,1050px)}
+ header{padding:1.55cqw 2.5cqw;margin:0}
+ article{border:0}
+ footer{margin:0;padding:1.7cqw 2cqw;letter-spacing:.09cqw;font-size:2.99cqw}
+}
+@media(max-width:640px) and (orientation:portrait){
+ .bars{width:38cqw}
+ header{padding-inline:3.8cqw}
+}
 </style>
+<script>
+const scheme = matchMedia('(prefers-color-scheme: dark)');
+let preference;
+try { preference = localStorage.getItem('passport-mode'); } catch {}
+function setMode() {
+ const night = preference ? preference === 'night' : scheme.matches;
+ document.documentElement.toggleAttribute('data-night',night);
+ document.querySelector('.theme')?.setAttribute('aria-pressed',String(night));
+}
+setMode();
+scheme.addEventListener('change',setMode);
+</script>
 </head>
 <body>
 <main>
@@ -110,6 +147,9 @@ footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.
 </g>
 </svg>
 <h1>Passport</h1>
+<button class="theme" type="button" aria-label="Night mode" title="Night mode">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8" fill="none"/><path fill="currentColor" d="M12 2a10 10 0 0 0 0 20Z"/></svg>
+</button>
 <!-- Code 128 encodes the decorative serial in the footer. -->
 <svg aria-hidden="true" class="bars" viewBox="0 0 145 1" preserveAspectRatio="none" fill="currentColor" shape-rendering="crispEdges"><path d="M0 0h2v1h-2zM3 0h1v1h-1zM6 0h3v1h-3zM11 0h1v1h-1zM15 0h1v1h-1zM17 0h4v1h-4zM22 0h3v1h-3zM26 0h2v1h-2zM29 0h1v1h-1zM33 0h1v1h-1zM35 0h1v1h-1zM39 0h2v1h-2zM44 0h2v1h-2zM48 0h3v1h-3zM52 0h1v1h-1zM55 0h1v1h-1zM57 0h2v1h-2zM60 0h3v1h-3zM66 0h3v1h-3zM70 0h2v1h-2zM73 0h1v1h-1zM77 0h1v1h-1zM80 0h2v1h-2zM83 0h3v1h-3zM88 0h1v1h-1zM92 0h1v1h-1zM95 0h2v1h-2zM99 0h1v1h-1zM101 0h4v1h-4zM106 0h3v1h-3zM110 0h1v1h-1zM113 0h3v1h-3zM117 0h2v1h-2zM121 0h1v1h-1zM123 0h1v1h-1zM126 0h4v1h-4zM132 0h2v1h-2zM137 0h3v1h-3zM141 0h1v1h-1zM143 0h2v1h-2z"/></svg>
 </header>
@@ -131,9 +171,40 @@ footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.
 <footer aria-hidden="true">P&lt;SADES&lt;&lt;AMARA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;94573322425713050&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</footer>
 </main>
 <dialog aria-label="Amara Sades identity disc">
-<form method="dialog"><button aria-label="Close identity disc"><img src="disc.svg?v=5" alt="Amara Sades, IR / 2BD7746E, engraved silver disc with regional bounds 42.25–42.50° N and 25.50–25.75° E"></button></form>
+<form method="dialog"><button aria-label="Close identity disc"><img src="disc.svg?v=6" alt="Amara Sades, IR / 2BD7746E, engraved silver disc with regional bounds 42.25–42.50° N and 25.50–25.75° E"></button></form>
 </dialog>
 <script>
+setMode();
+document.querySelector('.theme').onclick = () => {
+ preference = document.documentElement.hasAttribute('data-night') ? 'day' : 'night';
+ try { localStorage.setItem('passport-mode',preference); } catch {}
+ setMode();
+};
+const card = document.querySelector('main');
+const ns = 'http://www.w3.org/2000/svg';
+const frame = document.createElementNS(ns,'svg');
+frame.classList.add('outline');
+frame.setAttribute('aria-hidden','true');
+const outline = frame.appendChild(document.createElementNS(ns,'path'));
+card.appendChild(frame);
+// Coincident controls at the tangent intersection give zero curvature
+// at both ends of each cubic, matching the adjoining straight edges.
+function fitFrame(){
+ const {width:w,height:h}=card.getBoundingClientRect();
+ const b=parseFloat(getComputedStyle(card).borderTopWidth);
+ if(!b) return;
+ const r=Math.min(w,h)*.123;
+ const path = `M${r} 0 H${w-r} C${w} 0 ${w} 0 ${w} ${r}
+ V${h-r} C${w} ${h} ${w} ${h} ${w-r} ${h}
+ H${r} C0 ${h} 0 ${h} 0 ${h-r} V${r} C0 0 0 0 ${r} 0Z`.replace(/\s+/g,' ');
+ card.style.clipPath = `path("${path}")`;
+ frame.style.cssText = `top:-${b}px;left:-${b}px;width:${w}px;height:${h}px`;
+ outline.setAttribute('d',path);
+ outline.setAttribute('stroke-width',2*b);
+ card.classList.add('curved');
+}
+fitFrame();
+new ResizeObserver(fitFrame).observe(card);
 const detail = document.querySelector('dialog');
 document.querySelector('.seal').onclick = () => detail.showModal();
 detail.onclick = event => { if (event.target === detail) detail.close(); };
