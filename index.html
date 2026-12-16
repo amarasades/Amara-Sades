@@ -14,25 +14,26 @@ header,footer,.field a,.seal{display:flex;align-items:center;justify-content:spa
 header{border-bottom:var(--line);padding-bottom:1.3cqw;margin-bottom:1.5cqw;gap:1.25cqw}
 header svg{width:7cqw;height:4.7cqw}
 h1{font-size:4.5cqw;line-height:1;letter-spacing:-.065em;margin:0 auto 0 0;text-transform:uppercase}
-.bars{width:18cqw;height:4cqw;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 7px,currentColor 7px 12px,transparent 12px 14px,currentColor 14px 17px,transparent 17px 21px,currentColor 21px 22px,transparent 22px 24px)}
+.bars{width:43cqw;height:4cqw;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 7px,currentColor 7px 12px,transparent 12px 14px,currentColor 14px 17px,transparent 17px 21px,currentColor 21px 22px,transparent 22px 24px)}
 article{display:grid;grid-template-columns:31% 1fr;border:var(--line)}
 aside{border-right:var(--line);display:flex;flex-direction:column}
-img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
+aside>img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
 .seal{flex:1;min-height:12cqw;border-top:var(--line);padding:1cqw 1.5cqw}
-.seal svg{width:12cqw;height:10cqw}
+.seal img{width:14cqw;height:14cqw}
 .seal:before,.seal:after{content:"+";font:2cqw monospace}
 dl,dd{margin:0}
-dl{display:grid;grid-template-rows:1.2fr 1fr 1fr 1fr;min-width:0}
-.field{display:flex;justify-content:center;flex-direction:column;gap:1.25cqw;padding:1.85cqw 2.5cqw}
+dl{display:grid;grid-template-rows:1.2fr repeat(4,1fr);min-width:0}
+.field{position:relative;display:flex;justify-content:center;flex-direction:column;gap:1.25cqw;padding:1.85cqw 2.5cqw}
 .field+.field{border-top:var(--line)}
 dt{font: bold max(11px,1.35cqw)/1.1 'Courier New',monospace;text-transform:uppercase;letter-spacing:.055em}
 dd{font-size:5.15cqw;letter-spacing:-.055em;line-height:1.04}
-.name{font-size:8.45cqw;letter-spacing:-.075em;font-weight:700}
+.name{text-align:right;font-size:8.45cqw;letter-spacing:-.075em;font-weight:700}
 a{color:inherit;text-decoration:none}
-a:after{content:"";width:.76em;height:.76em;background:currentColor;clip-path:polygon(0 90%,75% 15%,12% 15%,12% 0,100% 0,100% 88%,85% 88%,85% 25%,10% 100%)}
+a:after{position:absolute;top:1.55cqw;right:2cqw;font-size:3.1cqw;content:"";width:.76em;height:.76em;background:currentColor;clip-path:polygon(0 90%,75% 15%,12% 15%,12% 0,100% 0,100% 88%,85% 88%,85% 25%,10% 100%)}
 .field:has(a:hover),.field:focus-within{color:var(--paper);background:var(--ink)}
 a:focus-visible{outline:2px dashed;outline-offset:4px}
-.email{font-size:4.5cqw}
+.studio{font-size:4.85cqw}
+.email{white-space:nowrap;font-size:4.5cqw}
 footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.05cqw/1 monospace;letter-spacing:.135cqw;white-space:nowrap;overflow:hidden}
 @media(max-width:640px){
  main{width:94vw;margin:5vw auto}
@@ -42,13 +43,14 @@ footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.
  .bars{height:6cqw}
  article{grid-template-columns:38% 1fr}
  .field{gap:2.5cqw;padding:4cqw 2cqw}
- dl{grid-template-rows:auto auto auto auto}
+ dl{grid-template-rows:auto auto auto auto auto}
  .name{font-size:9.1cqw;line-height:.91}
  .name span{display:block}
  dd{font-size:5.7cqw}
- .email{font-size:5.4cqw}
- .email a span{max-width:44cqw}
- .seal svg{width:23cqw;height:26cqw}
+ .email{font-size:4.55cqw}
+ .studio{font-size:4.75cqw}
+ a:after{top:3cqw;font-size:4.8cqw}
+ .seal img{width:23cqw;height:23cqw}
  .seal:before,.seal:after{font-size:3cqw}
  footer{margin-top:3cqw;padding-top:3cqw}
 }
@@ -60,61 +62,24 @@ footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.
 <svg aria-hidden="true" viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-width="2.4">
 <ellipse cx="36" cy="24" rx="34" ry="22"/><ellipse cx="36" cy="24" rx="19" ry="22"/>
 <path d="M36 2V46M2 24H70M8 12Q36 18 64 12M8 36Q36 30 64 36"/></svg>
-<h1>Artist Passport</h1><div aria-hidden="true" class="bars"></div>
+<h1>Passport</h1><div aria-hidden="true" class="bars"></div>
 </header>
 <article aria-label="Amara Sades">
 <aside>
 <img src="portrait.jpg" alt="Black and white portrait of Amara Sades">
-<!-- Replace the guilloche print with the artist's chosen mark. -->
 <div class="seal" aria-hidden="true">
-<svg viewBox="-60 -50 120 100" fill="none" stroke="currentColor" stroke-width=".75">
-<ellipse rx="23" ry="46" transform="rotate(0)"/>
-<ellipse rx="23" ry="46" transform="rotate(5)"/>
-<ellipse rx="23" ry="46" transform="rotate(10)"/>
-<ellipse rx="23" ry="46" transform="rotate(15)"/>
-<ellipse rx="23" ry="46" transform="rotate(20)"/>
-<ellipse rx="23" ry="46" transform="rotate(25)"/>
-<ellipse rx="23" ry="46" transform="rotate(30)"/>
-<ellipse rx="23" ry="46" transform="rotate(35)"/>
-<ellipse rx="23" ry="46" transform="rotate(40)"/>
-<ellipse rx="23" ry="46" transform="rotate(45)"/>
-<ellipse rx="23" ry="46" transform="rotate(50)"/>
-<ellipse rx="23" ry="46" transform="rotate(55)"/>
-<ellipse rx="23" ry="46" transform="rotate(60)"/>
-<ellipse rx="23" ry="46" transform="rotate(65)"/>
-<ellipse rx="23" ry="46" transform="rotate(70)"/>
-<ellipse rx="23" ry="46" transform="rotate(75)"/>
-<ellipse rx="23" ry="46" transform="rotate(80)"/>
-<ellipse rx="23" ry="46" transform="rotate(85)"/>
-<ellipse rx="23" ry="46" transform="rotate(90)"/>
-<ellipse rx="23" ry="46" transform="rotate(95)"/>
-<ellipse rx="23" ry="46" transform="rotate(100)"/>
-<ellipse rx="23" ry="46" transform="rotate(105)"/>
-<ellipse rx="23" ry="46" transform="rotate(110)"/>
-<ellipse rx="23" ry="46" transform="rotate(115)"/>
-<ellipse rx="23" ry="46" transform="rotate(120)"/>
-<ellipse rx="23" ry="46" transform="rotate(125)"/>
-<ellipse rx="23" ry="46" transform="rotate(130)"/>
-<ellipse rx="23" ry="46" transform="rotate(135)"/>
-<ellipse rx="23" ry="46" transform="rotate(140)"/>
-<ellipse rx="23" ry="46" transform="rotate(145)"/>
-<ellipse rx="23" ry="46" transform="rotate(150)"/>
-<ellipse rx="23" ry="46" transform="rotate(155)"/>
-<ellipse rx="23" ry="46" transform="rotate(160)"/>
-<ellipse rx="23" ry="46" transform="rotate(165)"/>
-<ellipse rx="23" ry="46" transform="rotate(170)"/>
-<ellipse rx="23" ry="46" transform="rotate(175)"/>
-</svg>
+<img src="iris.svg" alt="">
 </div>
 </aside>
 <dl>
 <div class="field"><dt>01 / Name</dt><dd class="name">Amara <span>Sades</span></dd></div>
 <div class="field"><dt>02 / Occupation</dt><dd>3D Fashion Artist</dd></div>
 <div class="field"><dt>03 / Creator of</dt><dd><a href="https://postapocapitalism.org/">Postapocapitalism</a></dd></div>
-<div class="field"><dt>04 / Contact</dt><dd class="email"><a href="mailto:contact@amarasades.com"><span>contact@<wbr>amarasades.com</span></a></dd></div>
+<div class="field"><dt>04 / 1/5 of</dt><dd class="studio">BUYMOREDINOSAURS</dd></div>
+<div class="field"><dt>05 / Contact</dt><dd class="email"><a href="mailto:contact@amarasades.com"><span>contact@amarasades.com</span></a></dd></div>
 </dl>
 </article>
-<footer aria-hidden="true">P&lt;SADES&lt;&lt;AMARA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;3D&lt;FASHION&lt;ARTIST&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</footer>
+<footer aria-hidden="true">P&lt;SADES&lt;&lt;AMARA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;94573322425713050&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</footer>
 </main>
 </body>
 </html>
