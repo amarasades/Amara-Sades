@@ -8,11 +8,12 @@
 <style>
 *{box-sizing:border-box}
 :root{--ink:#111;--paper:#fafaf7;--line:3px solid var(--ink)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
 main{width:min(94vw,115vh,1050px);margin:4vh auto;container-type:inline-size}
 header,footer,.field a,.seal{display:flex;align-items:center;justify-content:space-between}
 header{border-bottom:var(--line);padding-bottom:1.3cqw;margin-bottom:1.5cqw;gap:1.25cqw}
-header svg{width:7cqw;height:4.7cqw}
+header svg{width:10cqw;height:4.7cqw}
 h1{font-size:4.5cqw;line-height:1;letter-spacing:-.065em;margin:0 auto 0 0;text-transform:uppercase}
 .bars{width:43cqw;height:4cqw}
 article{display:grid;grid-template-columns:31% 1fr;border:var(--line)}
@@ -31,6 +32,7 @@ dl,dd{margin:0}
 dl{display:grid;grid-template-rows:1.2fr repeat(4,1fr);min-width:0}
 .field{position:relative;display:flex;justify-content:center;flex-direction:column;gap:1.25cqw;padding:1.85cqw 2.5cqw}
 .field+.field{border-top:var(--line)}
+dt span{display:inline-block;width:calc(2ch + .11em);text-indent:.1ch}
 dt{font: bold max(11px,1.35cqw)/1.1 'Courier New',monospace;text-transform:uppercase;letter-spacing:.055em}
 dd{font-size:5.15cqw;letter-spacing:-.055em;line-height:1.04}
 .name{text-align:right;font-size:8.45cqw;letter-spacing:-.075em;font-weight:700}
@@ -42,10 +44,10 @@ a:focus-visible{outline:2px dashed;outline-offset:4px}
 .email{white-space:nowrap;font-size:4.5cqw}
 footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.05cqw/1 monospace;letter-spacing:.135cqw;white-space:nowrap;overflow:hidden}
 @media(max-width:640px){
- main{width:94vw;margin:5vw auto}
+ main{width:min(94vw,68svh);margin:0 auto}
  header{margin-bottom:3cqw;padding-bottom:3cqw}
  h1{font-size:6.5cqw}
- header svg{width:9cqw;height:6cqw}
+ header svg{width:13cqw;height:6cqw}
  .bars{height:6cqw}
  article{grid-template-columns:38% 1fr}
  .field{gap:2.5cqw;padding:4cqw 2cqw}
@@ -61,14 +63,26 @@ footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.
  .occupation{font-size:5.2cqw}
  footer{margin-top:3cqw;padding-top:3cqw}
 }
+@media(max-width:640px) and (orientation:portrait){
+ body{background:#e8e8e5}
+ main{background:var(--paper);border:var(--line);border-radius:4vw;overflow:hidden;box-shadow:0 2px 6px #0001}
+ header{margin:0;padding:3.3cqw 2.5cqw;gap:2cqw}
+ article{border:0;min-height:min(121cqw,76svh)}
+ dl{grid-template-rows:1.55fr repeat(4,1fr)}
+ .field{padding:2cqw;gap:2.1cqw}
+ .name{font-size:10cqw}
+ .email{font-size:4.8cqw}
+ footer{margin:0;padding:3.6cqw 2cqw;font-size:2.99cqw;letter-spacing:.09cqw}
+}
 </style>
 </head>
 <body>
 <main>
 <header>
-<svg aria-hidden="true" viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-width="2.4">
-<ellipse cx="36" cy="24" rx="34" ry="22"/><ellipse cx="36" cy="24" rx="19" ry="22"/>
-<path d="M36 2V46M2 24H70M8 12Q36 18 64 12M8 36Q36 30 64 36"/></svg>
+<svg aria-hidden="true" viewBox="-140 -65 280 130" fill="none" stroke="currentColor" stroke-width="5">
+<ellipse rx="135" ry="60"/><ellipse rx="97" ry="60"/><ellipse rx="51" ry="60"/>
+<path d="M0 -60V60M-135 0H135M-115 -31Q0 -13 115 -31M-115 31Q0 13 115 31M-80 -48Q0 -35 80 -48M-80 48Q0 35 80 48"/>
+</svg>
 <h1>Passport</h1>
 <!-- Code 128 encodes the decorative serial in the footer. -->
 <svg aria-hidden="true" class="bars" viewBox="0 0 145 1" preserveAspectRatio="none" fill="currentColor" shape-rendering="crispEdges"><path d="M0 0h2v1h-2zM3 0h1v1h-1zM6 0h3v1h-3zM11 0h1v1h-1zM15 0h1v1h-1zM17 0h4v1h-4zM22 0h3v1h-3zM26 0h2v1h-2zM29 0h1v1h-1zM33 0h1v1h-1zM35 0h1v1h-1zM39 0h2v1h-2zM44 0h2v1h-2zM48 0h3v1h-3zM52 0h1v1h-1zM55 0h1v1h-1zM57 0h2v1h-2zM60 0h3v1h-3zM66 0h3v1h-3zM70 0h2v1h-2zM73 0h1v1h-1zM77 0h1v1h-1zM80 0h2v1h-2zM83 0h3v1h-3zM88 0h1v1h-1zM92 0h1v1h-1zM95 0h2v1h-2zM99 0h1v1h-1zM101 0h4v1h-4zM106 0h3v1h-3zM110 0h1v1h-1zM113 0h3v1h-3zM117 0h2v1h-2zM121 0h1v1h-1zM123 0h1v1h-1zM126 0h4v1h-4zM132 0h2v1h-2zM137 0h3v1h-3zM141 0h1v1h-1zM143 0h2v1h-2z"/></svg>
@@ -81,11 +95,11 @@ footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.
 </button>
 </aside>
 <dl>
-<div class="field"><dt>01 / Name</dt><dd class="name">Amara <span>Sades</span></dd></div>
-<div class="field"><dt>02 / Occupation</dt><dd class="occupation">3D / Fashion / Product</dd></div>
-<div class="field"><dt>03 / Creator of</dt><dd><a href="https://postapocapitalism.org/">Postapocapitalism</a></dd></div>
-<div class="field"><dt>04 / 1/5 of</dt><dd class="studio">BUYMOREDINOSAURS</dd></div>
-<div class="field"><dt>05 / Contact</dt><dd class="email"><a href="mailto:contact@amarasades.com"><span>contact@amarasades.com</span></a></dd></div>
+<div class="field"><dt>01<span>/</span> Name</dt><dd class="name">Amara <span>Sades</span></dd></div>
+<div class="field"><dt>02<span>/</span> Occupation</dt><dd class="occupation">3D / Fashion / Product</dd></div>
+<div class="field"><dt>03<span>/</span> Creator of</dt><dd><a href="https://postapocapitalism.org/">Postapocapitalism</a></dd></div>
+<div class="field"><dt>04<span>/</span> 1/5 of</dt><dd class="studio">BUYMOREDINOSAURS</dd></div>
+<div class="field"><dt>05<span>/</span> Contact</dt><dd class="email"><a href="mailto:contact@amarasades.com"><span>contact@amarasades.com</span></a></dd></div>
 </dl>
 </article>
 <footer aria-hidden="true">P&lt;SADES&lt;&lt;AMARA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;94573322425713050&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</footer>
