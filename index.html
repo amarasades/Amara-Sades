@@ -11,7 +11,7 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
 main{width:min(94vw,115vh,1050px);margin:4vh auto;container-type:inline-size}
-header,footer,.field a,.seal{display:flex;align-items:center;justify-content:space-between}
+header,footer,.seal{display:flex;align-items:center;justify-content:space-between}
 header{border-bottom:var(--line);padding-bottom:1.3cqw;margin-bottom:1.5cqw;gap:1.25cqw}
 header svg{width:10cqw;height:4.7cqw}
 h1{font-size:4.5cqw;line-height:1;letter-spacing:-.065em;margin:0 auto 0 0;text-transform:uppercase}
@@ -38,6 +38,11 @@ dl{display:grid;grid-template-rows:1.2fr repeat(4,1fr);min-width:0}
 dt span{display:inline-block;width:calc(2ch + .11em);text-indent:.1ch}
 dt{font: bold max(11px,1.35cqw)/1.1 'Courier New',monospace;text-transform:uppercase;letter-spacing:.055em}
 dd{font-size:5.15cqw;letter-spacing:-.055em;line-height:1.04}
+.field a{display:block}
+dd:not(.name){text-align:right}
+@media(max-width:640px) and (orientation:portrait){
+ dd:not(.name){text-align:center}
+}
 .name{text-align:right;font-size:8.45cqw;letter-spacing:-.075em;font-weight:700}
 a{color:inherit;text-decoration:none}
 a:after{position:absolute;top:1.55cqw;right:2cqw;font-size:3.1cqw;content:"";width:.76em;height:.76em;background:currentColor;clip-path:polygon(0 90%,75% 15%,12% 15%,12% 0,100% 0,100% 88%,85% 88%,85% 25%,10% 100%)}
