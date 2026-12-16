@@ -23,14 +23,14 @@ aside{border-right:var(--line);display:flex;flex-direction:column}
 .seal img{width:18cqw}
 .seal span,dialog{font:bold max(10px,1.25cqw) monospace;letter-spacing:.06em}
 .seal:focus-visible{outline:2px dashed;outline-offset:-6px}
-dialog{background:none;border:0;padding:0;width:min(92vw,82svh,790px);overflow:visible}
+dialog{background:none;border:0;padding:0;width:min(99vw,96svh,915px);overflow:visible}
 dialog::backdrop{background:rgba(248,248,246,.94);backdrop-filter:blur(12px)}
 dialog button{display:block;width:100%;padding:0;border:none;background:none;cursor:zoom-out;border-radius:50%}
 button,a{-webkit-tap-highlight-color:transparent}
 dialog button{appearance:none;outline:none;color:var(--ink)}
-dialog button:focus-visible{outline:1px dashed currentColor;outline-offset:6px}
+dialog button:focus-visible .orbit{opacity:1}
 dialog button:focus:not(:focus-visible){outline:none}
-dialog img{display:block;width:100%;aspect-ratio:1;filter:drop-shadow(0 0 5px #0003)}
+dialog img{display:block;width:84%;margin:auto;aspect-ratio:1;filter:drop-shadow(0 0 5px #0003)}
 dl,dd{margin:0}
 dl{display:grid;grid-template-rows:1.2fr repeat(4,1fr);min-width:0}
 .field{position:relative;display:flex;justify-content:center;flex-direction:column;gap:1.25cqw;padding:1.85cqw 2.5cqw}
@@ -140,6 +140,11 @@ main{border-radius:clamp(12px,3.8vmin,30px);overflow:hidden}
 @media(pointer:coarse) and (min-width:641px) and (min-height:541px){
  main{width:min(calc(100vw - 110px),110svh)}
 }
+dialog button{position:relative;display:grid;place-items:center;aspect-ratio:1}
+.orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.89;fill:none;stroke:currentColor}
+.orbit>g>g{transform-origin:0 0;animation:turn var(--speed) linear infinite;animation-direction:var(--dir)}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.orbit>g>g{animation:none}}
 </style>
 <script>
 const scheme = matchMedia('(prefers-color-scheme: dark)');
@@ -196,7 +201,30 @@ scheme.addEventListener('change',setMode);
 <footer aria-hidden="true">P&lt;SADES&lt;&lt;AMARA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;94573322425713050&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</footer>
 </main>
 <dialog aria-label="Amara Sades identity disc">
-<form method="dialog"><button aria-label="Close identity disc"><img src="disc.svg?v=13" alt="Amara Sades, IR / 2BD7746E, engraved silver disc with regional bounds 42.25–42.50° N and 25.50–25.75° E"></button></form>
+<form method="dialog"><button aria-label="Close identity disc"><svg class="orbit" aria-hidden="true" viewBox="0 0 1200 1200"><g transform="translate(600 600)">
+<g style="--speed:87s;--dir:normal" stroke-width="2.4">
+<circle r="511" stroke-dasharray="7 9 7 9 2 9 7 9"/>
+<path d="M-19 -511H19M-16 511H16" stroke-width="5"/></g>
+<g style="--speed:58s;--dir:reverse" stroke-width="1.6">
+<circle r="523" stroke-dasharray="118 36 29 240 3 19 75 84 310 160 24 490"/>
+<circle r="523" stroke-dasharray="2 12" stroke-linecap="round" opacity=".53"/></g>
+<g style="--speed:122s;--dir:normal" stroke-width="3">
+<circle r="538" stroke-dasharray="1 18 1 18 1 18 1 18 1 130" stroke-linecap="round"/>
+<path d="M0 -548v20m-10 -10h20 M-548 0h20m-10 -10v20 M0 528l10 10 -10 10 -10 -10Z"/>
+<circle cx="538" r="8"/><circle cx="538" r="2" fill="currentColor"/></g>
+<g style="--speed:71s;--dir:reverse" stroke-width="1.6">
+<circle r="554" stroke-dasharray="320 240 40 19 35 460 172 13 3 13 3 110 250 530 104 68 23 1140"/>
+<circle r="555" stroke-dasharray="1.6 6 1.6 6 1.6 6 1.6 6 1.6 6 1.6 355" stroke-width="12"/></g>
+<g style="--speed:103s;--dir:normal" stroke-width="3">
+<path d="M-16 -573l9 -9v18l-9 -9 M0 -573l9 -9v18l-9 -9 M-573 -11v22m-10 -16v10m20 -10v10 M-12 573h24m-12 -12v24m-8 -20 16 16m0 -16 -16 16"/>
+<g transform="rotate(58)"><circle cy="-573" r="9"/><path d="M-15 -573H15M0 -587v28"/></g>
+<g transform="rotate(145)"><path d="M-14 -581l8 8 -8 8m12 -16 8 8 -8 8m12 -16 8 8 -8 8"/></g>
+<g transform="rotate(235)"><path d="M-12 -580h24v14h-24zM-5 -580v14M5 -580v14"/></g>
+<circle r="573" stroke-width="2" stroke-dasharray="2 45 2 45 2 145 2 67 2 60" stroke-linecap="round"/></g>
+<g style="--speed:162s;--dir:reverse" stroke-width="1.8">
+<circle r="592" stroke-dasharray="3 14 3 14 3 14 3 14 3 14 3 14 3 14 3 14 3 270" opacity=".77"/>
+<path d="M592 -22v44M-592 -22v44" stroke-width="4"/></g>
+</g></svg><img src="disc.svg?v=14" alt="Amara Sades, IR / 2BD7746E, One World Republic Est.2133, engraved silver disc with regional bounds 42.25–42.50° N and 25.50–25.75° E"></button></form>
 </dialog>
 <script>
 setMode();
