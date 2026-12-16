@@ -145,6 +145,8 @@ dialog button{position:relative;display:grid;place-items:center;aspect-ratio:1}
 .orbit>g>g{transform-origin:0 0;animation:turn var(--speed) linear infinite;animation-direction:var(--dir)}
 @keyframes turn{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.orbit>g>g{animation:none}}
+/* Archived medallion rings: remove this rule to restore all six animations. */
+.orbit{display:none}
 </style>
 <script>
 const scheme = matchMedia('(prefers-color-scheme: dark)');
