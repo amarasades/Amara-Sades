@@ -7,15 +7,15 @@
 <meta name="description" content="Amara Sades, working in 3D, fashion and product. Creator of Postapocapitalism.">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#111;--paper:#fafaf7;--line:3px solid var(--ink)}
+:root{--ink:#111;--paper:#fdfdfc;--line:3px solid var(--ink)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-main{width:min(94vw,115vh,1050px);margin:4vh auto;container-type:inline-size}
+main{width:min(94vw,111svh,1050px);margin:0 auto;container-type:inline-size}
 header,footer,.seal{display:flex;align-items:center;justify-content:space-between}
 header{border-bottom:var(--line);padding-bottom:1.3cqw;margin-bottom:1.5cqw;gap:1.25cqw}
-header svg{width:10cqw;height:4.7cqw}
-h1{font-size:4.5cqw;line-height:1;letter-spacing:-.065em;margin:0 auto 0 0;text-transform:uppercase}
-.bars{width:43cqw;height:4cqw}
+header>svg{width:8cqw;height:3.72cqw}
+h1{font-size:3.65cqw;line-height:1;letter-spacing:-.065em;margin:0 auto 0 0;text-transform:uppercase}
+.bars{width:53cqw;height:3.5cqw}
 article{display:grid;grid-template-columns:31% 1fr;border:var(--line)}
 aside{border-right:var(--line);display:flex;flex-direction:column}
 .portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
@@ -50,48 +50,35 @@ a:after{position:absolute;top:1.55cqw;right:2cqw;font-size:3.1cqw;content:"";wid
 a:focus-visible{outline:2px dashed;outline-offset:4px}
 .studio{font-size:4.85cqw}
 .email{white-space:nowrap;font-size:4.5cqw}
-footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.05cqw/1 monospace;letter-spacing:.135cqw;white-space:nowrap;overflow:hidden}
+footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.05cqw/1 monospace;letter-spacing:.12cqw;white-space:nowrap;overflow:hidden}
 @media(max-width:640px) and (orientation:portrait){
- main{width:min(94vw,68svh);margin:0 auto}
- header{margin-bottom:3cqw;padding-bottom:3cqw}
- h1{font-size:6.5cqw}
- header svg{width:13cqw;height:6cqw}
- .bars{height:6cqw}
- article{grid-template-columns:38% 1fr}
- .field{gap:2.5cqw;padding:4cqw 2cqw}
- dl{grid-template-rows:auto auto auto auto auto}
- .name{font-size:9.1cqw;line-height:.91}
+ main{width:min(94vw,calc((100svh - 54px)*.704))}
+ body{padding-top:46px;padding-bottom:clamp(0px,100svh - 128vw - 54px,46px)}
+ header{margin-bottom:2.5cqw;padding-bottom:2cqw;gap:1.6cqw}
+ h1{font-size:5cqw}
+ header>svg{width:10cqw;height:4.65cqw}
+ .bars{width:56cqw;height:4.65cqw}
+ article{grid-template-columns:38% 1fr;min-height:111cqw}
+ dl{grid-template-rows:1.55fr repeat(4,1fr)}
+ .field{padding:2cqw;gap:2.1cqw}
+ .name{font-size:10cqw;line-height:.91}
  .name span{display:block}
  dd{font-size:5.7cqw}
- .email{font-size:4.55cqw}
+ .email{font-size:4.8cqw}
  .studio{font-size:4.75cqw}
  a:after{top:3cqw;font-size:4.8cqw}
  .seal img{width:32cqw}
  .seal{gap:3cqw}
  .occupation{font-size:5.2cqw}
- footer{margin-top:3cqw;padding-top:3cqw}
-}
-@media(max-width:640px) and (orientation:portrait){
- body{background:#e8e8e5}
- main{background:var(--paper);border:var(--line);border-radius:4vw;overflow:hidden;box-shadow:0 2px 6px #0001}
- header{margin:0;padding:3.3cqw 2.5cqw;gap:2cqw}
- article{border:0;min-height:min(121cqw,76svh)}
- dl{grid-template-rows:1.55fr repeat(4,1fr)}
- .field{padding:2cqw;gap:2.1cqw}
- .name{font-size:10cqw}
- .email{font-size:4.8cqw}
- footer{margin:0;padding:3.6cqw 2cqw;font-size:2.99cqw;letter-spacing:.09cqw}
+ footer{margin-top:2.5cqw;padding-top:2.5cqw}
 }
 /* Size the entire landscape card against the space left by browser controls. */
 @media (orientation:landscape) and (max-height:540px){
  :root{--line:2px solid var(--ink)}
- body{background:#e8e8e5;min-height:100dvh}
- main{width:min(94vw,148dvh);margin:0 auto;border:var(--line);border-radius:3dvh;background:var(--paper);overflow:hidden}
- header{margin:0;padding:1.35cqw 2cqw;gap:1.3cqw}
- h1{font-size:4cqw}
- header svg{width:9cqw;height:4.2cqw}
- .bars{height:3.8cqw}
- article{grid-template-columns:24% 1fr;border:0;min-height:49cqw}
+ body{min-height:100dvh}
+ main{width:min(calc(100vw - 106px),148dvh)}
+ header{margin-bottom:1cqw;padding-bottom:1cqw}
+ article{grid-template-columns:24% 1fr;min-height:49cqw}
  .seal{gap:.65cqw;padding:1cqw 0}
  .seal img{width:13cqw}
  .seal span{font-size:clamp(8px,1.9cqw,11px)}
@@ -101,31 +88,17 @@ footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.
  dd,.occupation,.email,.studio{font-size:3.95cqw}
  .name{font-size:6.25cqw}
  a:after{top:1.4cqw;font-size:3cqw}
- footer{margin:0;padding:1.45cqw 2cqw;font-size:2.99cqw;letter-spacing:.09cqw}
+ footer{margin-top:1cqw;padding-top:1cqw}
 }
 .theme{display:grid;place-items:center;position:relative;padding:0;border:0;background:none;color:inherit;cursor:pointer}
 .theme::before{content:"";position:absolute;inset:50% auto auto 50%;width:40px;height:40px;transform:translate(-50%,-50%)}
 .theme svg{width:clamp(17px,4cqw,32px);height:auto}
 .theme:focus-visible{outline:2px dashed;outline-offset:3px}
 :root[data-night]{--paper:#121212;--ink:#f5f5f2;color-scheme:dark}
-[data-night] body{background:#050505}
 [data-night] .portrait img{filter:grayscale(1) invert(1)}
 [data-night] .seal img{filter:invert(1)}
 [data-night] dialog::backdrop{background:#080808ed}
 [data-night] .theme svg{transform:rotate(180deg)}
-main{background:var(--paper)}
-main{border-radius:clamp(12px,3.8vmin,30px);overflow:hidden}
-@media(min-width:641px) and (min-height:541px){
- body{background:#e8e8e5}
- main{border:var(--line);margin:0 auto;width:min(94vw,111svh,1050px)}
- header{padding:1.55cqw 2.5cqw;margin:0}
- article{border:0}
- footer{margin:0;padding:1.7cqw 2cqw;letter-spacing:.09cqw;font-size:2.99cqw}
-}
-@media(max-width:640px) and (orientation:portrait){
- .bars{width:38cqw}
- header{padding-inline:3.8cqw}
-}
 .portrait,.day{appearance:none;padding:0;border:0;background:none;color:inherit;cursor:pointer}
 .portrait{display:block;width:100%;flex:none}
 .portrait:focus-visible{outline:2px dashed currentColor;outline-offset:-4px}
@@ -133,14 +106,6 @@ main{border-radius:clamp(12px,3.8vmin,30px);overflow:hidden}
 @media(max-width:640px),(orientation:landscape) and (max-height:540px),(pointer:coarse){
  .theme{display:none}
  [data-night] .day{display:grid}
-}
-@media(max-width:640px) and (orientation:portrait){
- main{border-radius:4vw;width:min(94vw,calc((100svh - 54px)*.65))}
- body{padding-top:46px;padding-bottom:min(46px,max(0px,calc(100svh - 144vw - 50px)))}
- .bars{width:43cqw}
-}
-@media(orientation:landscape) and (max-height:540px){
- main{border-radius:3dvh;width:min(calc(100vw - 106px),148dvh)}
 }
 @media(pointer:coarse) and (min-width:641px) and (min-height:541px){
  main{width:min(calc(100vw - 110px),110svh)}
@@ -188,7 +153,7 @@ scheme.addEventListener('change',setMode);
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8" fill="none"/><path fill="currentColor" d="M12 2a10 10 0 0 0 0 20Z"/></svg>
 </button>
 <!-- Code 128 encodes the decorative serial in the footer. -->
-<svg aria-hidden="true" class="bars" viewBox="0 0 145 1" preserveAspectRatio="none" fill="currentColor" shape-rendering="crispEdges"><path d="M0 0h2v1h-2zM3 0h1v1h-1zM6 0h3v1h-3zM11 0h1v1h-1zM15 0h1v1h-1zM17 0h4v1h-4zM22 0h3v1h-3zM26 0h2v1h-2zM29 0h1v1h-1zM33 0h1v1h-1zM35 0h1v1h-1zM39 0h2v1h-2zM44 0h2v1h-2zM48 0h3v1h-3zM52 0h1v1h-1zM55 0h1v1h-1zM57 0h2v1h-2zM60 0h3v1h-3zM66 0h3v1h-3zM70 0h2v1h-2zM73 0h1v1h-1zM77 0h1v1h-1zM80 0h2v1h-2zM83 0h3v1h-3zM88 0h1v1h-1zM92 0h1v1h-1zM95 0h2v1h-2zM99 0h1v1h-1zM101 0h4v1h-4zM106 0h3v1h-3zM110 0h1v1h-1zM113 0h3v1h-3zM117 0h2v1h-2zM121 0h1v1h-1zM123 0h1v1h-1zM126 0h4v1h-4zM132 0h2v1h-2zM137 0h3v1h-3zM141 0h1v1h-1zM143 0h2v1h-2z"/></svg>
+<svg aria-hidden="true" class="bars" viewBox="0 0 222 1" preserveAspectRatio="none" fill="currentColor"><path d="M0 0h2v1h-2zM3 0h1v1h-1zM6 0h1v1h-1zM11 0h3v1h-3zM16 0h1v1h-1zM18 0h2v1h-2zM22 0h2v1h-2zM26 0h1v1h-1zM29 0h3v1h-3zM33 0h2v1h-2zM36 0h3v1h-3zM41 0h1v1h-1zM44 0h3v1h-3zM48 0h2v1h-2zM51 0h3v1h-3zM55 0h2v1h-2zM59 0h1v1h-1zM61 0h3v1h-3zM66 0h2v1h-2zM70 0h1v1h-1zM72 0h3v1h-3zM77 0h2v1h-2zM81 0h3v1h-3zM86 0h1v1h-1zM88 0h2v1h-2zM92 0h3v1h-3zM97 0h1v1h-1zM99 0h2v1h-2zM103 0h1v1h-1zM106 0h3v1h-3zM110 0h2v1h-2zM114 0h3v1h-3zM119 0h1v1h-1zM121 0h2v1h-2zM124 0h3v1h-3zM129 0h1v1h-1zM132 0h3v1h-3zM136 0h2v1h-2zM139 0h3v1h-3zM143 0h1v1h-1zM146 0h3v1h-3zM151 0h2v1h-2zM154 0h2v1h-2zM158 0h1v1h-1zM160 0h3v1h-3zM165 0h1v1h-1zM168 0h3v1h-3zM172 0h2v1h-2zM176 0h2v1h-2zM179 0h3v1h-3zM184 0h1v1h-1zM187 0h1v1h-1zM190 0h3v1h-3zM194 0h2v1h-2zM198 0h2v1h-2zM202 0h3v1h-3zM207 0h1v1h-1zM209 0h2v1h-2zM214 0h3v1h-3zM218 0h1v1h-1zM220 0h2v1h-2z"/></svg>
 </header>
 <article aria-label="Amara Sades">
 <aside>
