@@ -18,7 +18,7 @@ h1{font-size:4.5cqw;line-height:1;letter-spacing:-.065em;margin:0 auto 0 0;text-
 .bars{width:43cqw;height:4cqw}
 article{display:grid;grid-template-columns:31% 1fr;border:var(--line)}
 aside{border-right:var(--line);display:flex;flex-direction:column}
-aside>img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
+.portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
 .seal{flex:1;flex-direction:column;justify-content:center;gap:1cqw;border:0;border-top:var(--line);padding:1.45cqw 0;background:none;color:inherit;cursor:zoom-in}
 .seal img{width:18cqw}
 .seal span,dialog{font:bold max(10px,1.25cqw) monospace;letter-spacing:.06em}
@@ -104,14 +104,12 @@ footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.
 .theme:focus-visible{outline:2px dashed;outline-offset:3px}
 :root[data-night]{--paper:#121212;--ink:#f5f5f2;color-scheme:dark}
 [data-night] body{background:#050505}
-[data-night] aside>img{filter:grayscale(1) invert(1)}
+[data-night] .portrait img{filter:grayscale(1) invert(1)}
 [data-night] .seal img{filter:invert(1)}
 [data-night] dialog::backdrop{background:#080808ed}
 [data-night] .theme svg{transform:rotate(180deg)}
 main{background:var(--paper)}
-/* The SVG outline follows the same continuous curve as the clipping path. */
-.curved{position:relative;border-color:transparent;border-radius:0;overflow:visible;box-shadow:none}
-.outline{position:absolute;pointer-events:none;z-index:2;fill:none;stroke:currentColor}
+main{border-radius:clamp(12px,3.8vmin,30px);overflow:hidden}
 @media(min-width:641px) and (min-height:541px){
  body{background:#e8e8e5}
  main{border:var(--line);margin:0 auto;width:min(94vw,111svh,1050px)}
@@ -123,6 +121,25 @@ main{background:var(--paper)}
  .bars{width:38cqw}
  header{padding-inline:3.8cqw}
 }
+.portrait,.day{appearance:none;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.portrait{display:block;width:100%;flex:none}
+.portrait:focus-visible{outline:2px dashed currentColor;outline-offset:-4px}
+.day{display:none;position:fixed;top:env(safe-area-inset-top,0px);right:max(6px,env(safe-area-inset-right,0px));width:44px;height:44px;place-items:center}
+@media(max-width:640px),(orientation:landscape) and (max-height:540px),(pointer:coarse){
+ .theme{display:none}
+ [data-night] .day{display:grid}
+}
+@media(max-width:640px) and (orientation:portrait){
+ main{border-radius:4vw;width:min(94vw,calc((100svh - 54px)*.65))}
+ body{padding-top:46px;padding-bottom:min(46px,max(0px,calc(100svh - 144vw - 50px)))}
+ .bars{width:43cqw}
+}
+@media(orientation:landscape) and (max-height:540px){
+ main{border-radius:3dvh;width:min(calc(100vw - 106px),148dvh)}
+}
+@media(pointer:coarse) and (min-width:641px) and (min-height:541px){
+ main{width:min(calc(100vw - 110px),110svh)}
+}
 </style>
 <script>
 const scheme = matchMedia('(prefers-color-scheme: dark)');
@@ -131,6 +148,7 @@ try { preference = localStorage.getItem('passport-mode'); } catch {}
 function setMode() {
  const night = preference ? preference === 'night' : scheme.matches;
  document.documentElement.toggleAttribute('data-night',night);
+ document.querySelector('.portrait')?.setAttribute('aria-label',night?'Switch to light mode':'Switch to night mode');
  document.querySelector('.theme')?.setAttribute('aria-pressed',String(night));
 }
 setMode();
@@ -138,6 +156,10 @@ scheme.addEventListener('change',setMode);
 </script>
 </head>
 <body>
+<button type="button" class="day" aria-label="Switch to light mode">
+<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+<circle cx="12" cy="12" r="4.25"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></svg>
+</button>
 <main>
 <header>
 <svg aria-hidden="true" viewBox="-140 -65 280 130" fill="none" stroke="currentColor" stroke-width="5">
@@ -158,7 +180,7 @@ scheme.addEventListener('change',setMode);
 </header>
 <article aria-label="Amara Sades">
 <aside>
-<img src="portrait.jpg" alt="Black and white portrait of Amara Sades">
+<button class="portrait" type="button" aria-label="Switch to night mode"><img src="portrait.jpg" alt="Black and white portrait of Amara Sades"></button>
 <button type="button" class="seal" aria-label="Open engraved identity disc" aria-haspopup="dialog">
 <img src="iris.svg?v=3" alt=""><span>IR / 2BD7746E</span>
 </button>
@@ -174,7 +196,7 @@ scheme.addEventListener('change',setMode);
 <footer aria-hidden="true">P&lt;SADES&lt;&lt;AMARA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;94573322425713050&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</footer>
 </main>
 <dialog aria-label="Amara Sades identity disc">
-<form method="dialog"><button aria-label="Close identity disc"><img src="disc.svg?v=11" alt="Amara Sades, IR / 2BD7746E, engraved silver disc with regional bounds 42.25–42.50° N and 25.50–25.75° E"></button></form>
+<form method="dialog"><button aria-label="Close identity disc"><img src="disc.svg?v=12" alt="Amara Sades, IR / 2BD7746E, engraved silver disc with regional bounds 42.25–42.50° N and 25.50–25.75° E"></button></form>
 </dialog>
 <script>
 setMode();
@@ -183,31 +205,8 @@ document.querySelector('.theme').onclick = () => {
  try { localStorage.setItem('passport-mode',preference); } catch {}
  setMode();
 };
-const card = document.querySelector('main');
-const ns = 'http://www.w3.org/2000/svg';
-const frame = document.createElementNS(ns,'svg');
-frame.classList.add('outline');
-frame.setAttribute('aria-hidden','true');
-const outline = frame.appendChild(document.createElementNS(ns,'path'));
-card.appendChild(frame);
-// Coincident controls at the tangent intersection give zero curvature
-// at both ends of each cubic, matching the adjoining straight edges.
-function fitFrame(){
- const {width:w,height:h}=card.getBoundingClientRect();
- const b=parseFloat(getComputedStyle(card).borderTopWidth);
- if(!b) return;
- const r=Math.min(w,h)*.123;
- const path = `M${r} 0 H${w-r} C${w} 0 ${w} 0 ${w} ${r}
- V${h-r} C${w} ${h} ${w} ${h} ${w-r} ${h}
- H${r} C0 ${h} 0 ${h} 0 ${h-r} V${r} C0 0 0 0 ${r} 0Z`.replace(/\s+/g,' ');
- card.style.clipPath = `path("${path}")`;
- frame.style.cssText = `top:-${b}px;left:-${b}px;width:${w}px;height:${h}px`;
- outline.setAttribute('d',path);
- outline.setAttribute('stroke-width',2*b);
- card.classList.add('curved');
-}
-fitFrame();
-new ResizeObserver(fitFrame).observe(card);
+document.querySelector('.portrait').onclick = document.querySelector('.theme').onclick;
+document.querySelector('.day').onclick = document.querySelector('.theme').onclick;
 const detail = document.querySelector('dialog');
 document.querySelector('.seal').onclick = () => detail.showModal();
 detail.onclick = event => { if (event.target === detail) detail.close(); };
