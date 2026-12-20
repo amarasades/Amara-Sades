@@ -126,7 +126,7 @@ dialog button{position:relative;display:grid;place-items:center;aspect-ratio:1}
 .mod{display:flex;flex-direction:column;position:relative;padding:1.6cqw;border-right:var(--line);border-bottom:var(--line)}
 .mod svg{display:block;width:100%;margin:2cqw 0;stroke-width:1.4}
 .mod strong{font-size:4.15cqw;letter-spacing:-.075em;line-height:1;margin-bottom:.7cqw}
-.mod::after{content:"↗";position:absolute;top:1cqw;right:1.45cqw;font:normal max(16px,2.4cqw)/1 Arial}
+.mod .launch{position:absolute;top:1.55cqw;right:1.55cqw;width:max(12px,1.85cqw);margin:0;fill:currentColor;stroke:none}
 .mod:is(:hover,:focus-visible){background:var(--ink);color:var(--paper)}
 .mod:focus-visible{outline-offset:-6px}
 @container(max-width:680px){
@@ -134,7 +134,7 @@ dialog button{position:relative;display:grid;place-items:center;aspect-ratio:1}
  .mod{padding:2.5cqw}
  .mod strong{font-size:6.5cqw;margin-bottom:1cqw}
  .mod svg{margin:4cqw 0}
- .mod::after{top:1.6cqw;right:2cqw}
+ .mod .launch{top:2.2cqw;right:2.2cqw}
  .mod span{letter-spacing:0;font-size:clamp(9px,2.6cqw,12px)}
 }
 </style>
@@ -205,7 +205,7 @@ scheme.addEventListener('change',setMode);
                 <text x="100" y="137">SPEC</text><text x="164" y="137">SAMPLE</text><text x="238" y="137">PROD</text>
               </g>
             </svg>
-<strong>SC3NE</strong><span>Fashion PLM</span></a>
+<svg class="launch" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 90L75 15H12V0H100V88H85V25L10 100Z"/></svg><strong>SC3NE</strong><span>Fashion PLM</span></a>
 <a class="mod" href="https://postapocapitalism.org/r3mesher/"><span>02/ Beta</span>
 <svg aria-hidden="true" viewBox="0 0 300 160" fill="none" stroke="currentColor">
               <circle cx="150" cy="80" r="58" stroke-opacity=".55"/>
@@ -216,7 +216,7 @@ scheme.addEventListener('change',setMode);
                 <text x="226" y="22" class="quad">FACES 128</text><text x="20" y="150" class="dens">DENSITY 100%</text>
               </g>
             </svg>
-<strong>R3MESHER</strong><span>Garment remeshing</span></a>
+<svg class="launch" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 90L75 15H12V0H100V88H85V25L10 100Z"/></svg><strong>R3MESHER</strong><span>Garment remeshing</span></a>
 <a class="mod" href="https://postapocapitalism.org/cad3t/"><span>03/ Beta</span>
 <svg aria-hidden="true" viewBox="0 0 300 160" fill="none" stroke="currentColor" id="viz-cad">
               <g stroke-opacity=".55">
@@ -238,7 +238,7 @@ scheme.addEventListener('change',setMode);
                 <text x="190" y="38" class="cad-ext">CNC 0%</text><text x="20" y="152">CABINET + PCB</text>
               </g>
             </svg>
-<strong>CAD3T</strong><span>NURBS modeling</span></a>
+<svg class="launch" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 90L75 15H12V0H100V88H85V25L10 100Z"/></svg><strong>CAD3T</strong><span>NURBS modeling</span></a>
 <a class="mod" href="https://postapocapitalism.org/3ngine/"><span>04/ Coming soon</span>
 <svg aria-hidden="true" viewBox="0 0 300 160" fill="none" stroke="currentColor" id="viz-eng">
               <rect x="15.5" y="11.5" width="217" height="121" fill="#111" fill-opacity="1" stroke-opacity=".4"/>
@@ -251,7 +251,7 @@ scheme.addEventListener('change',setMode);
                 <text x="260" y="19">4096</text><text x="260" y="56">256</text><text x="260" y="93">16</text><text x="260" y="131">1</text>
               </g>
             </svg>
-<strong>3NGINE</strong><span>Real-time rendering</span></a>
+<svg class="launch" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 90L75 15H12V0H100V88H85V25L10 100Z"/></svg><strong>3NGINE</strong><span>Real-time rendering</span></a>
 <a class="mod" href="https://postapocapitalism.org/#nois3"><span>05/ In development</span>
 <svg aria-hidden="true" viewBox="0 0 300 160" fill="none" stroke="currentColor" id="viz-nois3">
               <path opacity=".24" stroke-dasharray="2 3" d="M21 131H239L281 69M21 131V24M21 96H239L281 34M21 61H239"/>
@@ -261,21 +261,19 @@ scheme.addEventListener('change',setMode);
                 <text x="20" y="150">20 HZ</text><text x="280" y="150" text-anchor="end">20 KHZ</text>
               </g>
             </svg>
-<strong>NOIS3</strong><span>Sound masking</span></a>
+<svg class="launch" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 90L75 15H12V0H100V88H85V25L10 100Z"/></svg><strong>NOIS3</strong><span>Sound masking</span></a>
 <a class="mod" href="https://postapocapitalism.org/#cyb3r"><span>06/ In development</span>
 <svg aria-hidden="true" viewBox="0 0 300 160" fill="none" stroke="currentColor" id="viz-cyb3r">
-              <g opacity=".28" stroke-dasharray="2 4"><circle cx="150" cy="75" r="59"/><path d="M150 5V146M12 75H288"/></g>
-              <g transform="translate(150 0)">
-                <g id="sigil-half"><path id="sigil-wing" fill="currentColor" stroke="none"/><path id="sigil-vein" stroke-width=".85"/></g>
-                <use href="#sigil-half" transform="scale(-1 1)"/>
-                <path fill="currentColor" stroke="none" d="M0 10L3 77L0 145L-3 77Z"/>
-                <circle cy="88" r="4" fill="currentColor"/>
+              <path d="M150 2V158" stroke-dasharray="2 4" opacity=".32"/>
+              <g transform="translate(150 78) scale(.1)" stroke="none" fill="currentColor">
+                <path id="cy-print" class="cy-ink"/>
+                <use href="#cy-print" transform="scale(-1 1)"/>
               </g>
               <g font-family="monospace" font-size="9" letter-spacing="1.2" fill="currentColor" fill-opacity=".7" stroke="none">
                 <text x="20" y="150">MIRROR</text><text x="280" y="150" text-anchor="end">SVG</text>
               </g>
             </svg>
-<strong>CYB3R</strong><span>Sigil generator</span></a>
+<svg class="launch" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 90L75 15H12V0H100V88H85V25L10 100Z"/></svg><strong>CYB3R</strong><span>Sigil generator</span></a>
 </div></section>
 <script src="software.js" defer></script>
 <dialog aria-label="Amara Sades identity disc">

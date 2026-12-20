@@ -169,26 +169,50 @@ const $=id=>document.getElementById(id), reduce=matchMedia("(prefers-reduced-mot
       });
     };
 
-    // CYB3R: tapered blades and filaments share one mirrored half.
-    const blade=$("sigil-wing"), vein=$("sigil-vein");
-    const sigilDraw = t => {
-      const a=10*Math.sin(t*1.55), b=9*Math.cos(t*1.55), h=6*Math.sin(t*3.1);
-      blade.setAttribute("d", `M0 113 C4 68 67 ${94+b} ${115+a} ${22+b}
-        C84 84 21 80 13 111 Q8 129 36 ${107+b} Q6 144 0 113Z
-        M5 86 Q${42+a} 44 14 12 Q60 ${48+h} 5 86Z
-        M19 94 Q69 69 ${91+b} ${128+a} Q62 86 19 94Z
-        M46 74 Q${71+a} 48 59 20 Q86 47 46 74Z
-        M4 63 Q11 43 2 29 Q22 48 4 63Z
-        M54 88 Q${85+b} 67 124 76 Q92 77 54 88Z`);
-      vein.setAttribute("d", `M0 133 C42 52 93 ${91+b} ${104+a} 13
-        M7 92 C78 ${35+b} 9 23 48 ${18+h} C66 14 54 62 31 54
-        M0 75 Q${65+b} 11 82 66 T115 ${100+h}
-        M11 112 C55 ${52+a} 76 129 54 127 Q43 126 51 115`);
-    };
+    // Four CYB3R Relic exports. Each row pairs the edges of a tapered stroke.
+    const plate=$("viz-cyb3r"), ink=plate.querySelector(".cy-ink");
+    const prints=[], pending=new Set();
+    function loadPrint(id){
+      if(prints[id] || pending.has(id)) return;
+      pending.add(id);
+      fetch("sigils/"+id+".json").then(r=>{
+        if(!r.ok) throw Error(r.status);
+        return r.json();
+      }).then(({strokes,finish})=>{
+        const lines=strokes.map(row=>{
+          const edges=row.match(/-?\d+ -?\d+/g);
+          return [edges.filter((_,k)=>!(k%2)),edges.filter((_,k)=>k%2).reverse()];
+        });
+        prints[id]={lines,finish};
+        if(id===0 && !ink.hasAttribute("d")) paint(0,1);
+      }).catch(()=>setTimeout(()=>pending.delete(id),10000));
+    }
+    let previous="";
+    function paint(id,amount){
+      const key=id+":"+amount;
+      if(previous===key || !prints[id]) return;
+      previous=key;
+      const {lines,finish}=prints[id];
+      let d="";
+      lines.forEach(([a,b],i)=>{
+        const n=Math.floor(a.length*Math.min(1,1.6*amount-.6*i/lines.length));
+        if(n>=2) d+="M"+a.slice(0,n).join(" ")+" "+b.slice(-n).join(" ")+"Z";
+      });
+      ink.setAttribute("d",d+(amount>=.9?finish:""));
+    }
+    // Hold the finished print, retract to the roots, then grow the next one.
+    function sigilDraw(t){
+      const phase=(t+2.6)%3.6, id=Math.floor((t+2.6)/3.6)%4;
+      loadPrint(id);
+      if(t>0) loadPrint((id+1)%4);
+      if(!prints[id]) return;
+      const u=Math.min(1,phase/1.1,(3.6-phase)/.65);
+      paint(id,!prints[(id+1)%4] && phase>2.95 ? 1 : 1-Math.pow(1-Math.round(u*32)/32,3));
+    }
 
     const cards = [
       { el: spectrum.closest(".mod"), draw: noiseDraw },
-      { el: blade.closest(".mod"), draw: sigilDraw },
+      { el: plate.closest(".mod"), draw: sigilDraw },
       { el: plm.closest(".mod"), draw: plmDraw },
       { el: eng.closest(".mod"), draw: engDraw },
       { el: cad.closest(".mod"), draw: cadDraw },
@@ -208,6 +232,7 @@ const $=id=>document.getElementById(id), reduce=matchMedia("(prefers-reduced-mot
     }
     function sync(c){
       c.on=!reduce && c.visible && (!hoverable || c.hover || c.focus);
+      if(!c.on && c.draw===sigilDraw) paint(Math.floor((c.t+2.6)/3.6)%4,1);
       if(c.on && !frame) frame=requestAnimationFrame(tick);
     }
     const observer=new IntersectionObserver(entries=>{
