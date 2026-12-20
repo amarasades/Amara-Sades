@@ -150,6 +150,13 @@ dialog button{position:relative;display:grid;place-items:center;aspect-ratio:1}
  .mod strong{font-size:3.3cqw}
  .mod svg:not(.launch){margin:1.3cqw 0}
 }
+.disc-preview,dialog button{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.disc-preview:active,dialog button:active{cursor:grabbing}
+.disc-preview img,dialog button img{pointer-events:none}
+.disc-preview canvas,dialog canvas{pointer-events:none;position:absolute;inset:0;margin:auto;width:100%;height:100%;filter:drop-shadow(0 5px 7px #0002)}
+dialog canvas{width:84%;height:84%}
+.has-model img{visibility:hidden}
+dialog button:focus-visible{outline:2px dashed currentColor;outline-offset:-1px}
 </style>
 <script>
 const scheme = matchMedia('(prefers-color-scheme: dark)');
@@ -205,8 +212,8 @@ scheme.addEventListener('change',setMode);
 </article>
 <footer aria-hidden="true">P&lt;SADES&lt;&lt;AMARA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;94573322425713050&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</footer>
 </main>
-<button class="disc-preview" type="button" aria-label="Enlarge identity disc" aria-haspopup="dialog">
- <img src="disc.svg?v=15" alt="">
+<button class="disc-preview" type="button" aria-label="Enlarge identity disc" title="Drag to rotate · Click to enlarge · Home to reset" aria-haspopup="dialog">
+ <img draggable="false" src="disc.svg?v=15" alt="">
 </button>
 </div>
 <section class="software" aria-labelledby="software"><h2 id="software">SOFTWARE <small>01 — 06</small></h2>
@@ -294,7 +301,7 @@ scheme.addEventListener('change',setMode);
 </div></section>
 <script src="software.js" defer></script>
 <dialog aria-label="Amara Sades identity disc">
-<form method="dialog"><button aria-label="Close identity disc"><svg class="orbit" aria-hidden="true" viewBox="0 0 1200 1200"><g transform="translate(600 600)">
+<form method="dialog"><button aria-label="Close identity disc" title="Drag to rotate · Click to close · Home to reset"><svg class="orbit" aria-hidden="true" viewBox="0 0 1200 1200"><g transform="translate(600 600)">
 <g style="--speed:87s;--dir:normal" stroke-width="2.4">
 <circle r="511" stroke-dasharray="7 9 7 9 2 9 7 9"/>
 <path d="M-19 -511H19M-16 511H16" stroke-width="5"/></g>
@@ -317,7 +324,7 @@ scheme.addEventListener('change',setMode);
 <g style="--speed:162s;--dir:reverse" stroke-width="1.8">
 <circle r="592" stroke-dasharray="3 14 3 14 3 14 3 14 3 14 3 14 3 14 3 14 3 270" opacity=".77"/>
 <path d="M592 -22v44M-592 -22v44" stroke-width="4"/></g>
-</g></svg><img src="disc.svg?v=15" alt="Amara Sades, IR / 2BD7746E, One World Republic Est. 20133, engraved silver disc with regional bounds 42.25–42.50° N and 25.50–25.75° E"></button></form>
+</g></svg><img draggable="false" src="disc.svg?v=15" alt="Amara Sades, IR / 2BD7746E, One World Republic Est. 20133, engraved silver disc with regional bounds 42.25–42.50° N and 25.50–25.75° E"></button></form>
 </dialog>
 <script>
 setMode();
@@ -332,5 +339,6 @@ const detail = document.querySelector('dialog');
 document.querySelectorAll('.seal, .disc-preview').forEach(button => { button.onclick = () => detail.showModal(); });
 detail.onclick = event => { if (event.target === detail) detail.close(); };
 </script>
+<script type="module" src="medallion.js"></script>
 </body>
 </html>
