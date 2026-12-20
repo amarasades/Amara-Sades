@@ -137,6 +137,19 @@ dialog button{position:relative;display:grid;place-items:center;aspect-ratio:1}
  .mod .launch{top:2.2cqw;right:2.2cqw}
  .mod span{letter-spacing:0;font-size:clamp(9px,2.6cqw,12px)}
 }
+.disc-preview{display:none}
+@media (min-width:960px) and (min-height:541px) and (hover:hover) and (pointer:fine){
+ .passport,.software{width:min(88vw,1100px);margin-inline:auto}
+ .passport{min-height:0;grid-template-columns:54% 40%;justify-content:space-between;padding-top:clamp(36px,6vh,80px)}
+ main{width:100%}
+ .disc-preview{display:block;width:94%;appearance:none;border:0;background:none;color:inherit;padding:0;cursor:zoom-in;border-radius:50%}
+ .disc-preview img{display:block;width:100%;aspect-ratio:1;filter:drop-shadow(0 3px 3px #0002) drop-shadow(0 12px 15px #0001)}
+ .disc-preview:focus-visible{outline:2px dashed;outline-offset:6px}
+ .software{padding-top:clamp(40px,6vh,76px)}
+ .software h2{font-size:max(18px,2.1cqw);padding-bottom:1cqw;margin-bottom:1cqw}
+ .mod strong{font-size:3.3cqw}
+ .mod svg:not(.launch){margin:1.3cqw 0}
+}
 </style>
 <script>
 const scheme = matchMedia('(prefers-color-scheme: dark)');
@@ -191,7 +204,11 @@ scheme.addEventListener('change',setMode);
 </dl>
 </article>
 <footer aria-hidden="true">P&lt;SADES&lt;&lt;AMARA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;94573322425713050&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</footer>
-</main></div>
+</main>
+<button class="disc-preview" type="button" aria-label="Enlarge identity disc" aria-haspopup="dialog">
+ <img src="disc.svg?v=15" alt="">
+</button>
+</div>
 <section class="software" aria-labelledby="software"><h2 id="software">SOFTWARE <small>01 — 06</small></h2>
 <div class="catalog">
 <a class="mod" href="https://postapocapitalism.org/sc3ne/"><span>01/ Beta</span>
@@ -312,7 +329,7 @@ document.querySelector('.theme').onclick = () => {
 document.querySelector('.portrait').onclick = document.querySelector('.theme').onclick;
 document.querySelector('.day').onclick = document.querySelector('.theme').onclick;
 const detail = document.querySelector('dialog');
-document.querySelector('.seal').onclick = () => detail.showModal();
+document.querySelectorAll('.seal, .disc-preview').forEach(button => { button.onclick = () => detail.showModal(); });
 detail.onclick = event => { if (event.target === detail) detail.close(); };
 </script>
 </body>
