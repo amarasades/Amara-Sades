@@ -9,8 +9,9 @@
 *{box-sizing:border-box}
 :root{--ink:#111;--paper:#fdfdfc;--line:3px solid var(--ink)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-main{width:min(94vw,111svh,1050px);margin:0 auto;container-type:inline-size}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.passport{min-height:100svh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+main,.software{width:min(94vw,111svh,1050px);margin:0 auto;container-type:inline-size}
 header,footer,.seal{display:flex;align-items:center;justify-content:space-between}
 header{border-bottom:var(--line);padding-bottom:1.3cqw;margin-bottom:1.5cqw;gap:1.25cqw}
 header>svg{width:8cqw;height:3.72cqw}
@@ -45,15 +46,15 @@ dd:not(.name){text-align:right}
 }
 .name{text-align:right;font-size:8.45cqw;letter-spacing:-.075em;font-weight:700}
 a{color:inherit;text-decoration:none}
-a:after{position:absolute;top:1.55cqw;right:2cqw;font-size:3.1cqw;content:"";width:.76em;height:.76em;background:currentColor;clip-path:polygon(0 90%,75% 15%,12% 15%,12% 0,100% 0,100% 88%,85% 88%,85% 25%,10% 100%)}
+.field a:after{position:absolute;top:1.55cqw;right:2cqw;font-size:3.1cqw;content:"";width:.76em;height:.76em;background:currentColor;clip-path:polygon(0 90%,75% 15%,12% 15%,12% 0,100% 0,100% 88%,85% 88%,85% 25%,10% 100%)}
 .field:has(a:hover),.field:focus-within{color:var(--paper);background:var(--ink)}
 a:focus-visible{outline:2px dashed;outline-offset:4px}
 .studio{font-size:4.85cqw}
 .email{white-space:nowrap;font-size:4.5cqw}
 footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.05cqw/1 monospace;letter-spacing:.12cqw;white-space:nowrap;overflow:hidden}
 @media(max-width:640px) and (orientation:portrait){
- main{width:min(94vw,calc((100svh - 54px)*.704))}
- body{padding-top:46px;padding-bottom:clamp(0px,100svh - 128vw - 54px,46px)}
+ main,.software{width:min(94vw,calc((100svh - 54px)*.704))}
+ .passport{padding-top:46px;padding-bottom:clamp(0px,100svh - 128vw - 54px,46px)}
  header{margin-bottom:2.5cqw;padding-bottom:2cqw;gap:1.6cqw}
  h1{font-size:5cqw}
  header>svg{width:10cqw;height:4.65cqw}
@@ -66,7 +67,7 @@ footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.
  dd{font-size:5.7cqw}
  .email{font-size:4.8cqw}
  .studio{font-size:4.75cqw}
- a:after{top:3cqw;font-size:4.8cqw}
+ .field a:after{top:3cqw;font-size:4.8cqw}
  .seal img{width:32cqw}
  .seal{gap:3cqw}
  .occupation{font-size:5.2cqw}
@@ -75,8 +76,8 @@ footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.
 /* Size the entire landscape card against the space left by browser controls. */
 @media (orientation:landscape) and (max-height:540px){
  :root{--line:2px solid var(--ink)}
- body{min-height:100dvh}
- main{width:min(calc(100vw - 106px),148dvh)}
+ .passport{min-height:100dvh}
+ main,.software{width:min(calc(100vw - 106px),148dvh)}
  header{margin-bottom:1cqw;padding-bottom:1cqw}
  article{grid-template-columns:24% 1fr;min-height:49cqw}
  .seal{gap:.65cqw;padding:1cqw 0}
@@ -87,7 +88,7 @@ footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.
  dt{font-size:clamp(9px,2cqw,13px)}
  dd,.occupation,.email,.studio{font-size:3.95cqw}
  .name{font-size:6.25cqw}
- a:after{top:1.4cqw;font-size:3cqw}
+ .field a:after{top:1.4cqw;font-size:3cqw}
  footer{margin-top:1cqw;padding-top:1cqw}
 }
 .theme{display:grid;place-items:center;position:relative;padding:0;border:0;background:none;color:inherit;cursor:pointer}
@@ -102,13 +103,13 @@ footer{margin-top:1.5cqw;border-top:var(--line);padding-top:1.5cqw;font: bold 3.
 .portrait,.day{appearance:none;padding:0;border:0;background:none;color:inherit;cursor:pointer}
 .portrait{display:block;width:100%;flex:none}
 .portrait:focus-visible{outline:2px dashed currentColor;outline-offset:-4px}
-.day{display:none;position:fixed;top:env(safe-area-inset-top,0px);right:max(6px,env(safe-area-inset-right,0px));width:44px;height:44px;place-items:center}
+.day{display:none;position:absolute;z-index:2;top:env(safe-area-inset-top,0px);right:max(6px,env(safe-area-inset-right,0px));width:44px;height:44px;place-items:center}
 @media(max-width:640px),(orientation:landscape) and (max-height:540px),(pointer:coarse){
  .theme{display:none}
  [data-night] .day{display:grid}
 }
 @media(pointer:coarse) and (min-width:641px) and (min-height:541px){
- main{width:min(calc(100vw - 110px),110svh)}
+ main,.software{width:min(calc(100vw - 110px),110svh)}
 }
 dialog button{position:relative;display:grid;place-items:center;aspect-ratio:1}
 .orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.89;fill:none;stroke:currentColor}
@@ -117,6 +118,25 @@ dialog button{position:relative;display:grid;place-items:center;aspect-ratio:1}
 @media(prefers-reduced-motion:reduce){.orbit>g>g{animation:none}}
 /* Archived medallion rings: remove this rule to restore all six animations. */
 .orbit{display:none}
+/* Software index */
+.software{padding:3rem 0 12vh}
+.software h2{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 1.6cqw;padding-bottom:1.5cqw;border-bottom:var(--line);font-size:max(20px,3.65cqw);letter-spacing:-.065em;line-height:1}
+.software small,.mod span{font:bold max(10px,1.22cqw)/1.2 'Courier New',monospace;letter-spacing:.045em;text-transform:uppercase}
+.catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:var(--line);border-top:var(--line)}
+.mod{display:flex;flex-direction:column;position:relative;padding:1.6cqw;border-right:var(--line);border-bottom:var(--line)}
+.mod svg{display:block;width:100%;margin:2cqw 0;stroke-width:1.4}
+.mod strong{font-size:4.15cqw;letter-spacing:-.075em;line-height:1;margin-bottom:.7cqw}
+.mod::after{content:"↗";position:absolute;top:1cqw;right:1.45cqw;font:normal max(16px,2.4cqw)/1 Arial}
+.mod:is(:hover,:focus-visible){background:var(--ink);color:var(--paper)}
+.mod:focus-visible{outline-offset:-6px}
+@container(max-width:680px){
+ .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mod{padding:2.5cqw}
+ .mod strong{font-size:6.5cqw;margin-bottom:1cqw}
+ .mod svg{margin:4cqw 0}
+ .mod::after{top:1.6cqw;right:2cqw}
+ .mod span{letter-spacing:0;font-size:clamp(9px,2.6cqw,12px)}
+}
 </style>
 <script>
 const scheme = matchMedia('(prefers-color-scheme: dark)');
@@ -137,7 +157,7 @@ scheme.addEventListener('change',setMode);
 <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
 <circle cx="12" cy="12" r="4.25"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></svg>
 </button>
-<main>
+<div class="passport"><main>
 <header>
 <svg aria-hidden="true" viewBox="-140 -65 280 130" fill="none" stroke="currentColor" stroke-width="5">
 <!-- Natural Earth 1:110m land, orthographic at 42.7 N, 25.3 E (Bulgaria) -->
@@ -171,7 +191,93 @@ scheme.addEventListener('change',setMode);
 </dl>
 </article>
 <footer aria-hidden="true">P&lt;SADES&lt;&lt;AMARA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;94573322425713050&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</footer>
-</main>
+</main></div>
+<section class="software" aria-labelledby="software"><h2 id="software">SOFTWARE <small>01 — 06</small></h2>
+<div class="catalog">
+<a class="mod" href="https://postapocapitalism.org/sc3ne/"><span>01/ Beta</span>
+<svg aria-hidden="true" viewBox="0 0 300 160" fill="none" stroke="currentColor" id="viz-plm">
+              <line x1="20" y1="112" x2="280" y2="112" stroke-opacity=".3"/>
+              <g class="plm-curves"></g><g class="plm-arcs"></g><g class="plm-pulses" fill="currentColor" stroke="none"></g>
+              <circle cx="40" cy="36" r="4.5" fill="currentColor" stroke="none"/>
+              <circle class="plm-ring" cx="110" cy="112" r="9" stroke-opacity=".6"/>
+              <g fill="currentColor" stroke="none"><circle cx="110" cy="112" r="5"/><circle cx="180" cy="112" r="5"/><circle cx="250" cy="112" r="5"/></g>
+              <g font-family="monospace" font-size="9" letter-spacing="1.2" fill="currentColor" fill-opacity=".6" stroke="none">
+                <text x="100" y="137">SPEC</text><text x="164" y="137">SAMPLE</text><text x="238" y="137">PROD</text>
+              </g>
+            </svg>
+<strong>SC3NE</strong><span>Fashion PLM</span></a>
+<a class="mod" href="https://postapocapitalism.org/r3mesher/"><span>02/ Beta</span>
+<svg aria-hidden="true" viewBox="0 0 300 160" fill="none" stroke="currentColor">
+              <circle cx="150" cy="80" r="58" stroke-opacity=".55"/>
+              <g class="globe-back" stroke-opacity=".25"></g><g class="globe-front" stroke-opacity=".4"></g>
+              <line class="g-lead" x1="190" y1="47" x2="244" y2="28" stroke-opacity=".4" stroke-dasharray="1 3"/>
+              <circle class="g-vert" cx="190" cy="47" r="3.5" fill="currentColor" stroke="none"/>
+              <g font-family="monospace" font-size="9" letter-spacing="1.2" fill="currentColor" fill-opacity=".6" stroke="none">
+                <text x="226" y="22" class="quad">FACES 128</text><text x="20" y="150" class="dens">DENSITY 100%</text>
+              </g>
+            </svg>
+<strong>R3MESHER</strong><span>Garment remeshing</span></a>
+<a class="mod" href="https://postapocapitalism.org/cad3t/"><span>03/ Beta</span>
+<svg aria-hidden="true" viewBox="0 0 300 160" fill="none" stroke="currentColor" id="viz-cad">
+              <g stroke-opacity=".55">
+                <path d="M34 36 H124 V136 H34 Z M34 36 L58 20 H148 L124 36 M148 20 V120 L124 136 M34 86 H124"/>
+              </g>
+              <g stroke-opacity=".32"><path d="M40 92 H118 V130 H40 Z M110 108 V114"/></g>
+              <g class="cad-pcb" stroke-opacity=".5">
+                <rect x="44" y="44" width="62" height="34" rx="2"/><rect x="68" y="53" width="14" height="14" fill="currentColor" fill-opacity=".12"/>
+                <path class="cad-trace" stroke-dasharray="3 3" stroke-opacity=".7" d="M68 58 H52 V48 M68 63 H50 V74 M82 58 H98 V48 M82 63 H100 V74 M75 67 V76"/>
+              </g>
+              <rect x="176" y="52" width="102" height="84" stroke-opacity=".22" stroke-dasharray="2 3"/>
+              <path class="cad-part" d="M188 66 H264 V120 H188 Z" stroke-opacity=".3" stroke-dasharray="2 2"/>
+              <path class="cad-cut" stroke-opacity=".7"/>
+              <g class="cad-holes" stroke-opacity=".6"><circle cx="203" cy="93" r="6"/><circle cx="249" cy="93" r="6"/></g>
+              <line x1="120" y1="100" x2="188" y2="100" stroke-opacity=".4" stroke-dasharray="1 3"/>
+              <circle cx="120" cy="100" r="3.5" fill="currentColor" stroke="none"/>
+              <circle class="cad-tool" r="3" fill="currentColor" stroke="none"/>
+              <g font-family="monospace" font-size="9" letter-spacing="1.2" fill="currentColor" fill-opacity=".6" stroke="none">
+                <text x="190" y="38" class="cad-ext">CNC 0%</text><text x="20" y="152">CABINET + PCB</text>
+              </g>
+            </svg>
+<strong>CAD3T</strong><span>NURBS modeling</span></a>
+<a class="mod" href="https://postapocapitalism.org/3ngine/"><span>04/ Coming soon</span>
+<svg aria-hidden="true" viewBox="0 0 300 160" fill="none" stroke="currentColor" id="viz-eng">
+              <rect x="15.5" y="11.5" width="217" height="121" fill="#111" fill-opacity="1" stroke-opacity=".4"/>
+              <g class="eng-px" stroke="none"></g>
+              <line x1="252" y1="16" x2="252" y2="128" stroke-opacity=".3"/>
+              <g class="eng-ticks" stroke-opacity=".4"></g>
+              <circle class="eng-knob" cx="252" cy="128" r="3.5" fill="currentColor" stroke="none"/>
+              <g font-family="monospace" font-size="9" letter-spacing="1.2" fill="currentColor" fill-opacity=".6" stroke="none">
+                <text x="16" y="150" class="eng-spp">SPP 1</text><text x="120" y="150" class="eng-dn" text-anchor="middle">DENOISE ON</text><text x="232" y="150" class="eng-err" text-anchor="end">ERR 5%</text>
+                <text x="260" y="19">4096</text><text x="260" y="56">256</text><text x="260" y="93">16</text><text x="260" y="131">1</text>
+              </g>
+            </svg>
+<strong>3NGINE</strong><span>Real-time rendering</span></a>
+<a class="mod" href="https://postapocapitalism.org/#nois3"><span>05/ In development</span>
+<svg aria-hidden="true" viewBox="0 0 300 160" fill="none" stroke="currentColor" id="viz-nois3">
+              <path opacity=".24" stroke-dasharray="2 3" d="M21 131H239L281 69M21 131V24M21 96H239L281 34M21 61H239"/>
+              <g class="slices" stroke-linejoin="round"></g>
+              <circle cx="21" cy="131" r="2.5" fill="currentColor"/>
+              <g font-family="monospace" font-size="9" letter-spacing="1.2" fill="currentColor" fill-opacity=".7" stroke="none">
+                <text x="20" y="150">20 HZ</text><text x="280" y="150" text-anchor="end">20 KHZ</text>
+              </g>
+            </svg>
+<strong>NOIS3</strong><span>Sound masking</span></a>
+<a class="mod" href="https://postapocapitalism.org/#cyb3r"><span>06/ In development</span>
+<svg aria-hidden="true" viewBox="0 0 300 160" fill="none" stroke="currentColor" id="viz-cyb3r">
+              <g opacity=".28" stroke-dasharray="2 4"><circle cx="150" cy="75" r="59"/><path d="M150 5V146M12 75H288"/></g>
+              <g transform="translate(150 0)">
+                <g id="sigil-half"><path id="sigil-wing" fill="currentColor" stroke="none"/><path id="sigil-vein" stroke-width=".85"/></g>
+                <use href="#sigil-half" transform="scale(-1 1)"/>
+                <path fill="currentColor" stroke="none" d="M0 10L3 77L0 145L-3 77Z"/>
+                <circle cy="88" r="4" fill="currentColor"/>
+              </g>
+              <g font-family="monospace" font-size="9" letter-spacing="1.2" fill="currentColor" fill-opacity=".7" stroke="none">
+                <text x="20" y="150">MIRROR</text><text x="280" y="150" text-anchor="end">SVG</text>
+              </g>
+            </svg>
+<strong>CYB3R</strong><span>Sigil generator</span></a>
+</div></section>
+<script src="software.js" defer></script>
 <dialog aria-label="Amara Sades identity disc">
 <form method="dialog"><button aria-label="Close identity disc"><svg class="orbit" aria-hidden="true" viewBox="0 0 1200 1200"><g transform="translate(600 600)">
 <g style="--speed:87s;--dir:normal" stroke-width="2.4">
